@@ -76,7 +76,7 @@
     /* Ngăn tràn ngang tuyệt đối trên mọi kích thước điện thoại & tablet */
     html, body {
       max-width: 100%;
-      overflow-x: hidden;
+      overflow-x: clip;
       -webkit-text-size-adjust: 100%;
     }
 
@@ -116,13 +116,12 @@
     ::-webkit-scrollbar-thumb:hover { background: #071B2B; }
   </style>
 </head>
-<body class="bg-pearl text-navy font-sans antialiased selection:bg-teal selection:text-white">
+<body class="bg-pearl text-navy font-sans antialiased selection:bg-teal selection:text-white pt-14 sm:pt-16">
 
   <!-- ===================================================================== -->
-  <!-- 1. STICKY HERITAGE NAVIGATION BAR                                     -->
+  <!-- 1. FIXED HERITAGE NAVIGATION BAR                                      -->
   <!-- ===================================================================== -->
-  <header class="sticky top-0 z-40 bg-navy/95 backdrop-blur-md text-pearl border-b border-teal/40 shadow-lg">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4">
+  <header class="fixed top-0 left-0 right-0 z-50 bg-navy/95 backdrop-blur-md text-pearl border-b border-teal/40 shadow-lg"> <div class="max-w-7xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4">
       <a href="#top" class="flex items-center gap-2 sm:gap-2.5 group shrink-0">
         <span class="text-lg sm:text-xl lantern-float">🏮</span>
         <div>
