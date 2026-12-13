@@ -469,4 +469,1125 @@
 
           <button type="button"
             onclick="openLightboxFromElement('posterImg', 'posterFallback', 'Áp Phích Hội An — Tinh Hoa Văn Hóa Ẩm Thực')"
-            class="absolute bottom-3 right-3 px-3 sm:px-3.5 py
+            class="absolute bottom-3 right-3 px-3 sm:px-3.5 py-1.5 rounded-full bg-navy/85 hover:bg-teal text-white text-[11px] sm:text-xs font-semibold border border-aqua/40 shadow-md transition cursor-pointer">
+            🔍 <span data-i18n="zoom_label">Phóng to</span>
+          </button>
+        </div>
+
+        <div class="mt-4 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-semibold text-navy">
+          <span class="px-2.5 sm:px-3 py-1 rounded-full bg-pearl border border-aqua" data-i18n="badge_1">🏮 Đèn Lồng Phố Cổ</span>
+          <span class="px-2.5 sm:px-3 py-1 rounded-full bg-pearl border border-aqua" data-i18n="badge_2">🍜 Mì Quảng Tôm Thịt</span>
+          <span class="px-2.5 sm:px-3 py-1 rounded-full bg-pearl border border-aqua" data-i18n="badge_3">🥖 Bánh Mì Hội An</span>
+          <span class="px-2.5 sm:px-3 py-1 rounded-full bg-pearl border border-aqua" data-i18n="badge_4">🍗 Cơm Gà Hội An</span>
+          <span class="px-2.5 sm:px-3 py-1 rounded-full bg-pearl border border-aqua" data-i18n="badge_5">🪷 Nước Mót Thảo Mộc</span>
+          <span class="px-2.5 sm:px-3 py-1 rounded-full bg-pearl border border-aqua" data-i18n="badge_6">🍽️ Mâm Đặc Sản Phố Cổ</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 8. SHORT VIDEO & SUBTITLES                                            -->
+  <!-- ===================================================================== -->
+  <section id="video" class="py-12 sm:py-20 bg-white border-b border-aqua/50">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-8">
+        <span class="text-[11px] sm:text-xs font-bold tracking-[0.22em] text-teal uppercase" data-i18n="sec_video_kicker">TRUYỀN THÔNG ĐA PHƯƠNG TIỆN</span>
+        <h2 class="font-serif text-2xl sm:text-4xl font-bold text-navy mt-2 mb-3" data-i18n="video_title">Video ngắn &amp; Phụ đề</h2>
+        <div class="w-16 h-1 bg-teal mx-auto rounded-full"></div>
+      </div>
+
+      <div class="rounded-3xl overflow-hidden bg-navy border-2 border-teal/50 shadow-xl">
+        <div class="relative aspect-video w-full bg-black flex items-center justify-center">
+          <video id="mainVideo" controls playsinline class="w-full h-full object-contain">
+            <source id="videoSource" src="assets/hoian-video.mp4" type="video/mp4" />
+            <track kind="subtitles" src="assets/subtitles.vtt" srclang="vi" label="Tiếng Việt" default />
+          </video>
+
+          <iframe id="youtubeIframe" class="hidden w-full h-full border-0" allowfullscreen
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+
+          <div id="videoFallback" class="hidden absolute inset-0 p-4 sm:p-6 flex flex-col items-center justify-center text-center text-pearl overflow-y-auto"
+            style="background: radial-gradient(circle at center, #113947 0%, #071B2B 85%);">
+            <div class="text-3xl sm:text-4xl mb-2 sm:mb-3">🎬</div>
+            <h3 class="font-serif text-base sm:text-2xl font-bold text-goldLight mb-1.5 sm:mb-2" data-i18n="video_fb_title">
+              Video giới thiệu Hội An (Có phụ đề)
+            </h3>
+            <p class="text-[11px] sm:text-sm text-aqua/85 max-w-lg leading-relaxed mb-4 sm:mb-5" data-i18n="video_fb_desc">
+              Đặt tệp video vào <code class="text-goldLight">assets/hoian-video.mp4</code> &amp; phụ đề <code class="text-goldLight">assets/subtitles.vtt</code>, hoặc dán link YouTube bên dưới để xem trực tiếp.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-2 w-full max-w-md">
+              <input id="ytUrlInput" type="text" data-i18n-placeholder="yt_placeholder"
+                placeholder="Dán link YouTube để xem thử (tùy chọn)..."
+                class="flex-1 px-4 py-2 rounded-full bg-navyLight border border-aqua/40 text-xs text-white placeholder-aqua/50 focus:outline-none focus:border-gold" />
+              <button id="loadYtBtn" type="button"
+                class="px-5 py-2 rounded-full bg-teal hover:bg-tealDark text-white font-semibold text-xs transition cursor-pointer"
+                data-i18n="yt_btn">
+                Nhúng YouTube
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 9. PROMOTIONAL GAME SECTION (HỘI AN FIGHT + QUIZ MINI-GAME)           -->
+  <!-- ===================================================================== -->
+  <section id="game" class="py-12 sm:py-20 heritage-lattice text-pearl border-b border-teal/40">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-8">
+        <span class="text-[11px] sm:text-xs font-bold tracking-[0.22em] text-goldLight uppercase" data-i18n="sec_game_kicker">TRẢI NGHIỆM TƯƠNG TÁC</span>
+        <h2 class="font-serif text-2xl sm:text-4xl font-bold text-white mt-2 mb-3" data-i18n="game_title">Trò chơi quảng bá</h2>
+        <div class="w-16 h-1 bg-gold mx-auto rounded-full"></div>
+      </div>
+
+      <div class="rounded-3xl bg-navyLight/90 border-2 border-gold/50 p-5 sm:p-10 shadow-2xl text-center">
+        <div class="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1 rounded-full bg-gold/20 border border-gold/50 text-goldLight text-[11px] sm:text-xs font-bold mb-4">
+          <span>🕹️ 16-BIT ARCADE PVP &amp; CULTURAL QUIZ</span>
+        </div>
+        <h3 class="font-serif text-xl sm:text-3xl font-bold text-white mb-3" data-i18n="game_card_title">
+          Hội An Fight — Game Đối Kháng 16-Bit PvP
+        </h3>
+        <p class="text-xs sm:text-sm text-aqua/90 max-w-2xl mx-auto leading-relaxed mb-6 sm:mb-7" data-i18n="game_desc">
+          Hóa thân thành các nhân vật đặc trưng của phố cổ Hội An, sử dụng 3 tuyệt chiêu riêng biệt (Đánh xa, Đánh gần, Tuyệt chiêu cuối) trên sàn đấu Phố Cổ &amp; Chùa Cầu. Hỗ trợ chế độ 1P đấu Máy và 2P PvP cùng bàn phím.
+        </p>
+
+        <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-3 sm:gap-4">
+          <a href="hoian_fight.html" target="_blank" rel="noopener"
+            class="inline-flex items-center justify-center gap-2.5 px-5 sm:px-6 py-3.5 rounded-full bg-gold hover:bg-goldLight text-navy font-bold text-xs sm:text-sm shadow-lg transition transform hover:-translate-y-0.5">
+            <span>⚔️</span>
+            <span data-i18n="game_btn_arcade">Chơi Hội An Fight (hoian_fight.html)</span>
+          </a>
+
+          <button id="openQuizBtn" type="button"
+            class="inline-flex items-center justify-center gap-2.5 px-5 sm:px-6 py-3.5 rounded-full bg-teal hover:bg-tealDark text-white font-bold text-xs sm:text-sm border border-aqua/40 shadow-lg transition transform hover:-translate-y-0.5 cursor-pointer">
+            <span>🏮</span>
+            <span data-i18n="game_btn_quiz">Chơi Mini-Game Đố Vui Hội An (5 câu)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 10. HOW TO VISIT & TRAVEL TIPS                                        -->
+  <!-- ===================================================================== -->
+  <section id="visit" class="py-12 sm:py-20 bg-pearl border-b border-aqua/50">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-8">
+        <span class="text-[11px] sm:text-xs font-bold tracking-[0.22em] text-teal uppercase" data-i18n="sec_visit_kicker">CẨM NANG CHUYẾN ĐI</span>
+        <h2 class="font-serif text-2xl sm:text-4xl font-bold text-navy mt-2 mb-3" data-i18n="visit_title">Hướng dẫn &amp; Mẹo du lịch</h2>
+        <div class="w-16 h-1 bg-teal mx-auto rounded-full"></div>
+      </div>
+
+      <div class="bg-white rounded-3xl p-5 sm:p-8 border border-aqua shadow-xs">
+        <ul class="space-y-4 text-xs sm:text-sm text-navy/85 leading-relaxed">
+          <li class="flex items-start gap-3">
+            <span class="text-lg shrink-0">🌤️</span>
+            <span data-i18n="visit_1"><strong>Mùa đẹp nhất:</strong> Tháng 2 – Tháng 4 (thời tiết mát mẻ, nắng dịu, ít mưa, lý tưởng để dạo phố cổ và tắm biển An Bàng).</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="text-lg shrink-0">✈️</span>
+            <span data-i18n="visit_2"><strong>Di chuyển từ Đà Nẵng:</strong> Khởi hành từ Sân bay Quốc tế Đà Nẵng bằng Grab hoặc xe riêng mất khoảng 45 phút; trong phố cổ nên đi bộ hoặc đạp xe.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="text-lg shrink-0">🎒</span>
+            <span data-i18n="visit_3"><strong>Chuẩn bị hành trang:</strong> Kem chống nắng, trang phục nhẹ thoáng mát, mũ rộng vành và giày đi bộ êm chân.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="text-lg shrink-0">🙏</span>
+            <span data-i18n="visit_4"><strong>Lưu ý văn hóa:</strong> Nên đặt trước vé tham quan Thánh địa Mỹ Sơn và bàn ăn ven sông; tôn trọng phong tục bản địa và giữ gìn vệ sinh di sản.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 11. 3D2N ILLUSTRATED MAP & CHARACTER SHEET                            -->
+  <!-- ===================================================================== -->
+  <section id="map" class="py-12 sm:py-20 bg-white border-b border-aqua/50">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-8 sm:space-y-10">
+      <div class="text-center">
+        <span class="text-[11px] sm:text-xs font-bold tracking-[0.22em] text-teal uppercase" data-i18n="sec_map_kicker">BẢN ĐỒ &amp; TẠO HÌNH NHÂN VẬT</span>
+        <h2 class="font-serif text-2xl sm:text-4xl font-bold text-navy mt-2 mb-3" data-i18n="map_title">Bản đồ lịch trình 3N2Đ &amp; Character Sheet</h2>
+        <div class="w-16 h-1 bg-gold mx-auto rounded-full"></div>
+      </div>
+
+      <!-- 3D2N Travel Map -->
+      <figure class="bg-pearl/50 p-3 sm:p-6 rounded-3xl border border-aqua shadow-sm">
+        <div class="relative rounded-2xl overflow-hidden bg-navy min-h-[200px] sm:min-h-[240px] flex items-center justify-center">
+          <img id="mapImg" src="assets/map-hoian.jpg" alt="Bản đồ du lịch Hội An 3 Ngày 2 Đêm"
+            class="w-full h-auto object-contain cursor-pointer"
+            onclick="openLightboxFromElement('mapImg', 'mapFallback', 'Bản đồ du lịch Hội An 3 Ngày 2 Đêm')"
+            onload="this.classList.remove('hidden'); document.getElementById('mapFallback').classList.add('hidden');"
+            onerror="this.classList.add('hidden'); document.getElementById('mapFallback').classList.remove('hidden');" />
+          <div id="mapFallback" class="p-6 sm:p-8 text-center text-pearl">
+            <div class="text-4xl mb-2">🗺️</div>
+            <p class="text-xs sm:text-sm text-aqua mb-2" data-i18n="map_fb_hint">Đặt ảnh bản đồ tại đường dẫn dưới đây:</p>
+            <code class="text-xs px-3 py-1 rounded-full bg-black/40 text-goldLight border border-aqua/30">assets/map-hoian.jpg</code>
+          </div>
+        </div>
+        <figcaption class="mt-3 text-center text-xs sm:text-sm font-semibold text-navy/80" data-i18n="map_cap_1">
+          Bản đồ du lịch Hội An 3 Ngày 2 Đêm (Khởi hành từ Sân bay Quốc tế Đà Nẵng)
+        </figcaption>
+      </figure>
+
+      <!-- Character Sheet -->
+      <figure class="bg-pearl/50 p-3 sm:p-6 rounded-3xl border border-aqua shadow-sm">
+        <div class="relative rounded-2xl overflow-hidden bg-navy min-h-[200px] sm:min-h-[220px] flex items-center justify-center">
+          <img id="charImg" src="assets/character-sheet.png" alt="Bảng thiết kế 6 nhân vật 16-Bit"
+            class="w-full h-auto object-contain cursor-pointer"
+            onclick="openLightboxFromElement('charImg', 'charFallback', 'Bảng thiết kế 6 nhân vật 16-Bit')"
+            onload="this.classList.remove('hidden'); document.getElementById('charFallback').classList.add('hidden');"
+            onerror="this.classList.add('hidden'); document.getElementById('charFallback').classList.remove('hidden');" />
+          <div id="charFallback" class="p-6 sm:p-8 text-center text-pearl">
+            <div class="text-4xl mb-2">🥋</div>
+            <p class="text-xs sm:text-sm text-aqua mb-2" data-i18n="char_fb_hint">Trưng bày bộ Sprite Calibration 128×128px cho 6 nhân vật Hội An Fight:</p>
+            <code class="text-xs px-3 py-1 rounded-full bg-black/40 text-goldLight border border-aqua/30">assets/character-sheet.png</code>
+          </div>
+        </div>
+        <figcaption class="mt-3 text-center text-xs sm:text-sm font-semibold text-navy/80" data-i18n="map_cap_2">
+          Bảng thiết kế 6 nhân vật 16-Bit (Character Sheet)
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 12. TERM PROJECT PRESENTATION (CUSTOM PPT / SLIDES EMBED & LOADER)    -->
+  <!-- ===================================================================== -->
+  <section id="slides" class="py-12 sm:py-20 bg-aqua/25">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-8">
+        <span class="text-[11px] sm:text-xs font-bold tracking-[0.22em] text-teal uppercase" data-i18n="sec_slides_kicker">BÁO CÁO TỔNG KẾT</span>
+        <h2 class="font-serif text-2xl sm:text-4xl font-bold text-navy mt-2 mb-4" data-i18n="slides_title">Bài thuyết trình cuối kỳ</h2>
+        <div class="w-16 h-1 bg-gold mx-auto rounded-full mb-5"></div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <a id="openPresentationLink" href="assets/presentation.pdf" target="_blank" rel="noopener"
+            class="hidden inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-teal hover:bg-tealDark text-white font-semibold text-xs sm:text-sm shadow-md transition">
+            <span>📊</span>
+            <span data-i18n="slides_open_btn">Mở bài thuyết trình</span>
+          </a>
+
+          <label for="quickSlidesUpload"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-navy hover:bg-teal text-aqua hover:text-white font-semibold text-xs sm:text-sm border border-teal/50 shadow-md transition cursor-pointer">
+            <span>📎</span>
+            <span data-i18n="slides_upload_btn">Chọn tệp PPT / PDF / Ảnh Slide</span>
+          </label>
+          <input id="quickSlidesUpload" type="file" accept=".pdf,.ppt,.pptx,image/*" multiple class="hidden"
+            onchange="previewLocalPresentation(event)" />
+        </div>
+      </div>
+
+      <!-- Custom Presentation Viewer Frame (16:9) -->
+      <div id="slideDeckBox" class="rounded-3xl overflow-hidden bg-navy text-pearl border-2 border-teal/60 shadow-2xl">
+        <div class="relative min-h-[300px] sm:aspect-video w-full bg-navy flex items-center justify-center">
+          <!-- Embedded Canva / Google Slides / PDF Viewer -->
+          <iframe id="slidesIframe" class="hidden w-full h-[360px] sm:h-full border-0 bg-white" allowfullscreen></iframe>
+
+          <!-- Image Slideshow Viewer (If user uploads exported JPG/PNG slides) -->
+          <div id="imageSlidesViewer" class="hidden relative w-full h-full bg-black flex items-center justify-center">
+            <img id="slideImageDisplay" src="" alt="Presentation Slide" class="w-full h-full object-contain" />
+            <div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-3 px-4 py-1.5 rounded-full bg-navy/90 border border-aqua/40 text-xs font-bold text-aqua shadow-lg whitespace-nowrap">
+              <button id="prevImgSlideBtn" type="button" class="hover:text-white cursor-pointer">← <span data-i18n="slide_prev">Trước</span></button>
+              <span id="imgSlideCounter" class="text-goldLight">1 / 1</span>
+              <button id="nextImgSlideBtn" type="button" class="hover:text-white cursor-pointer"><span data-i18n="slide_next">Tiếp</span> →</button>
+            </div>
+          </div>
+
+          <!-- Placeholder / Quick Embed Slot for User's Own PPT -->
+          <div id="slidesPlaceholder" class="w-full h-full flex flex-col items-center justify-center p-5 sm:p-10 text-center"
+            style="background: radial-gradient(circle at top, #103b4a 0%, #071B2B 85%);">
+            <div class="text-4xl sm:text-5xl mb-3">📊</div>
+            <h3 class="font-serif text-base sm:text-2xl font-bold text-goldLight mb-2" data-i18n="slides_ph_title">
+              Khung gắn bài thuyết trình (PowerPoint / Canva / Google Slides)
+            </h3>
+            <p class="text-xs sm:text-sm text-aqua/90 max-w-xl leading-relaxed mb-5" data-i18n="slides_ph_desc">
+              Dán link chia sẻ <strong>Canva / Google Slides</strong> (hoặc mã nhúng <code>&lt;iframe&gt;</code>) vào ô bên dưới, hoặc lưu bài thuyết trình của bạn thành <code class="text-goldLight">assets/presentation.pdf</code> khi đưa lên GitHub Pages.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-2 w-full max-w-lg mb-4">
+              <input id="slidesUrlInput" type="text" data-i18n-placeholder="slides_url_ph"
+                placeholder="Dán link Canva, Google Slides hoặc mã <iframe>..."
+                class="flex-1 px-4 py-2.5 rounded-full bg-navyLight border border-aqua/40 text-xs text-white placeholder-aqua/50 focus:outline-none focus:border-gold" />
+              <button id="loadSlidesUrlBtn" type="button"
+                class="px-5 py-2.5 rounded-full bg-teal hover:bg-tealDark text-white font-semibold text-xs transition cursor-pointer"
+                data-i18n="slides_embed_btn">
+                Gắn Slide
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-2 text-[11px] text-pearl/75">
+              <span>Hoặc:</span>
+              <label for="quickSlidesUpload"
+                class="underline text-goldLight hover:text-white font-semibold cursor-pointer"
+                data-i18n="slides_pick_local">
+                Chọn tệp .PDF / .PPTX / ảnh slide từ máy tính
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER                                                                -->
+  <!-- ===================================================================== -->
+  <footer class="bg-navy text-pearl/80 border-t border-teal/40 py-8 sm:py-10 text-center">
+    <div class="max-w-4xl mx-auto px-4 space-y-2">
+      <div class="font-serif text-base sm:text-lg font-bold text-goldLight">🏮 HỘI AN — TINH HOA VĂN HÓA ẨM THỰC</div>
+      <p class="text-xs text-aqua/80" data-i18n="footer_sub">
+        Hội An Cultural Tourism Showcase • Ứng dụng AI trong truyền thông đa phương tiện
+      </p>
+      <p class="text-[11px] text-pearl/50">
+        Môn học: AI與運算思維 (AI &amp; Computational Thinking) • Term Project
+      </p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- LIGHTBOX MODAL                                                        -->
+  <!-- ===================================================================== -->
+  <div id="lightboxModal" class="hidden fixed inset-0 z-50 bg-navy/90 modal-backdrop flex items-center justify-center p-3 sm:p-4"
+    onclick="if (event.target === this) closeLightbox();">
+    <div class="relative max-w-4xl w-full bg-navyLight rounded-2xl sm:rounded-3xl overflow-hidden border-2 border-gold/60 shadow-2xl">
+      <button type="button" onclick="closeLightbox()"
+        class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-navy/85 hover:bg-teal text-white font-bold text-sm border border-aqua/40 cursor-pointer">
+        ✕
+      </button>
+      <img id="lightboxImg" src="" alt="Preview" class="w-full max-h-[75vh] sm:max-h-[78vh] object-contain bg-black" />
+      <div id="lightboxCaption" class="px-4 sm:px-6 py-3 text-center text-xs sm:text-sm font-semibold text-aqua"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 5-QUESTION QUIZ MODAL                                                 -->
+  <!-- ===================================================================== -->
+  <div id="quizModal" class="hidden fixed inset-0 z-50 bg-navy/90 modal-backdrop flex items-center justify-center p-3 sm:p-4">
+    <div class="max-w-lg w-full bg-white text-navy rounded-2xl sm:rounded-3xl overflow-hidden border-2 border-teal shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="px-5 sm:px-6 py-4 bg-navy text-pearl flex items-center justify-between">
+        <span class="font-serif font-bold text-goldLight" data-i18n="quiz_modal_title">Đố Vui Văn Hóa Hội An</span>
+        <button id="closeQuizBtn" type="button" class="text-aqua hover:text-white text-sm font-bold cursor-pointer">✕</button>
+      </div>
+
+      <div id="quizBody" class="p-5 sm:p-6">
+        <div class="flex items-center justify-between text-xs font-bold text-teal mb-3">
+          <span id="quizProgress">Câu 1 / 5</span>
+          <span id="quizScoreLive">Điểm: 0</span>
+        </div>
+        <h4 id="quizQuestion" class="font-serif text-base sm:text-lg font-bold text-navy mb-4"></h4>
+        <div id="quizOptions" class="space-y-2.5"></div>
+        <div id="quizFeedback" class="hidden"></div>
+        <div class="mt-5 text-right">
+          <button id="quizNextBtn" type="button"
+            class="hidden px-5 py-2.5 rounded-full bg-teal hover:bg-tealDark text-white text-xs font-bold transition cursor-pointer">
+            Tiếp theo →
+          </button>
+        </div>
+      </div>
+
+      <div id="quizResult" class="hidden p-6 sm:p-8 text-center">
+        <div id="quizBadgeEmoji" class="text-4xl sm:text-5xl mb-3">🏮🏆</div>
+        <h4 id="quizRankTitle" class="font-serif text-xl sm:text-2xl font-bold text-navy mb-2">Đại Sứ Đèn Lồng Hội An!</h4>
+        <p id="quizScoreFinal" class="text-xs sm:text-sm text-navy/75 mb-6"></p>
+        <button id="quizReplayBtn" type="button"
+          class="px-6 py-2.5 rounded-full bg-teal hover:bg-tealDark text-white text-xs font-bold transition cursor-pointer"
+          data-i18n="quiz_replay">
+          Chơi lại
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- HIDDEN LOCAL ASSET LOADER PANEL (KEPT HIDDEN FOR CLEAN UI)            -->
+  <!-- ===================================================================== -->
+  <button id="assetDrawerBtn" type="button" style="display: none !important;"
+    class="hidden fixed bottom-5 left-5 z-40 px-4 py-2.5 rounded-full bg-navy hover:bg-teal text-aqua hover:text-white border border-aqua/50 shadow-xl text-xs font-semibold items-center gap-2 transition cursor-pointer">
+    <span>📁</span>
+    <span data-i18n="previewer_btn">Nạp thử ảnh/video</span>
+  </button>
+
+  <div id="assetDrawer" style="display: none !important;"
+    class="hidden fixed bottom-20 left-5 z-40 w-80 max-w-[calc(100vw-2.5rem)] bg-white text-navy rounded-2xl shadow-2xl border-2 border-teal overflow-hidden">
+    <div class="bg-navy text-pearl px-4 py-3 flex items-center justify-between">
+      <span class="text-xs font-bold tracking-wide text-aqua" data-i18n="previewer_title">Xem trước tệp cục bộ</span>
+      <button id="closeAssetDrawer" type="button" class="text-aqua/75 hover:text-white text-sm cursor-pointer">✕</button>
+    </div>
+    <div class="p-4 max-h-96 overflow-y-auto space-y-3 text-xs">
+      <p class="text-navy/70 leading-relaxed" data-i18n="previewer_desc">
+        Chọn ảnh/video từ máy để xem trực tiếp trên trang. Khi đăng GitHub Pages, đặt tệp vào thư mục <code>assets/</code>.
+      </p>
+
+      <div>
+        <label class="block font-semibold mb-1 text-teal">🖼️ Banner Hero (banner hero section.jpg)</label>
+        <input type="file" accept="image/*" onchange="previewLocalImage(event, 'heroBannerImg', 'heroBannerFallback')" class="w-full text-[11px]" />
+      </div>
+
+      <div>
+        <label class="block font-semibold mb-1 text-teal">🎨 Ảnh Áp Phích (ảnh ap phích.jpg)</label>
+        <input type="file" accept="image/*" onchange="previewLocalImage(event, 'posterImg', 'posterFallback')" class="w-full text-[11px]" />
+      </div>
+
+      <div>
+        <label class="block font-semibold mb-1 text-teal">🗺️ Bản đồ 3N2Đ (map-hoian.jpg)</label>
+        <input type="file" accept="image/*" onchange="previewLocalImage(event, 'mapImg', 'mapFallback')" class="w-full text-[11px]" />
+      </div>
+
+      <div>
+        <label class="block font-semibold mb-1 text-teal">🥋 Character Sheet (character-sheet.png)</label>
+        <input type="file" accept="image/*" onchange="previewLocalImage(event, 'charImg', 'charFallback')" class="w-full text-[11px]" />
+      </div>
+
+      <div>
+        <label class="block font-semibold mb-1 text-teal">📸 7 ảnh Gallery (chọn nhiều ảnh)</label>
+        <input type="file" accept="image/*" multiple onchange="previewLocalGallery(event)" class="w-full text-[11px]" />
+      </div>
+
+      <div>
+        <label class="block font-semibold mb-1 text-teal">🎬 Video ngắn (hoian-video.mp4)</label>
+        <input type="file" accept="video/mp4,video/webm" onchange="previewLocalVideo(event)" class="w-full text-[11px]" />
+      </div>
+
+      <div>
+        <label class="block font-semibold mb-1 text-teal">📊 Bài thuyết trình (presentation.pdf / .pptx)</label>
+        <input type="file" accept=".pdf,.ppt,.pptx,image/*" multiple onchange="previewLocalPresentation(event)" class="w-full text-[11px]" />
+      </div>
+
+      <div class="pt-2 border-t border-pearl">
+        <button id="hideToolbarBtn" type="button"
+          class="w-full py-2 rounded-lg bg-pearl hover:bg-navy hover:text-pearl text-navy font-semibold text-xs transition cursor-pointer"
+          data-i18n="hide_toolbar_btn">
+          👁️ Ẩn thanh công cụ (Chế độ trình chiếu)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT ENGINE (NULL-SAFE EVENT BINDINGS)                          -->
+  <!-- ===================================================================== -->
+  <script>
+    function bindEvent(id, eventName, handler) {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener(eventName, handler);
+    }
+
+    /* -----------------------------------------------------------------------
+       1. COMPLETE BILINGUAL DICTIONARY (VI / EN)
+       ----------------------------------------------------------------------- */
+    let currentLang = 'vi';
+
+    const I18N = {
+      vi: {
+        nav_history: 'Lịch sử',
+        nav_places: 'Điểm đến',
+        nav_food: 'Ẩm thực',
+        nav_gallery: 'Ảnh AI',
+        nav_poster: 'Áp phích',
+        nav_video: 'Video',
+        nav_game: 'Trò chơi',
+        nav_visit: 'Lưu ý',
+        nav_map: 'Bản đồ',
+        nav_slides: 'Thuyết trình',
+        hero_fb_btn: 'Nạp ảnh banner hero section.jpg tràn khung',
+        hero_btn_1: 'Khám phá Phố Cổ',
+        hero_btn_2: 'Xem Áp Phích',
+        hero_btn_3: 'Map và Nhân vật',
+        hero_btn_4: 'Video giới thiệu',
+        hero_btn_5: 'Trò chơi',
+        sec_history_kicker: 'DÒNG CHẢY THỜI GIAN',
+        history_title: 'Lịch sử & Di sản UNESCO',
+        history_desc: 'Từng là thương cảng quốc tế phồn thịnh bậc nhất Đông Nam Á vào thế kỷ XVI–XVII, Đô thị cổ Hội An là nơi giao thoa rực rỡ giữa văn hóa Việt Nam, Trung Hoa, Nhật Bản và phương Tây. Trải qua hàng trăm năm lịch sử, từng mái ngói âm dương, hội quán cổ và nhịp sống thanh bình bên sông Hoài vẫn được gìn giữ gần như nguyên vẹn.',
+        hist_c1_title: '1999 UNESCO',
+        hist_c1_desc: 'Chính thức được UNESCO công nhận là Di sản Văn hóa Thế giới nhờ giá trị bảo tồn đô thị cổ đặc biệt hiếm có.',
+        hist_c2_title: 'Thương cảng TK XVI–XVII',
+        hist_c2_desc: 'Cửa ngõ giao thương tơ lụa, gốm sứ và trầm hương sầm uất bậc nhất miền Trung bên dòng sông Thu Bồn – sông Hoài.',
+        hist_c3_title: 'Kiến trúc Việt–Hoa–Nhật',
+        hist_c3_desc: 'Hơn 1.000 di tích nhà cổ, Chùa Cầu và các hội quán chạm khắc tinh xảo tạo nên bản sắc không thể trộn lẫn.',
+        sec_places_kicker: 'LỘ TRÌNH 3 NGÀY 2 ĐÊM',
+        places_title: '5 Điểm Đến & Hương Vị Phải Biết',
+        p1_time: 'Ngày 1 • Phố Cổ',
+        p1_title: 'Chùa Cầu & Phố Cổ',
+        p1_desc: 'Dạo bước dưới ánh đèn lồng lung linh, chiêm ngưỡng Chùa Cầu 400 năm tuổi, Hội quán Phúc Kiến và thả hoa đăng cầu bình an trên sông Hoài.',
+        p2_time: 'Ngày 2 • Sáng',
+        p2_title: 'Rừng Dừa Bảy Mẫu',
+        p2_desc: 'Ngồi thuyền thúng len lỏi qua rặng dừa nước xanh mát tại Cẩm Thanh, xem màn múa thúng sôi động và nghe hò khoan miền Trung.',
+        p3_time: 'Ngày 2 • Chiều',
+        p3_title: 'Thánh Địa Mỹ Sơn',
+        p3_desc: 'Khám phá quần thể đền tháp Chăm Pa gạch nung cổ kính ẩn mình giữa thung lũng xanh — Di sản Văn hóa Thế giới kề bên Hội An.',
+        p4_time: 'Ngày 2–3 • Thiên nhiên',
+        p4_title: 'Biển An Bàng & Làng Rau Trà Quế',
+        p4_desc: 'Trải nghiệm làm nông dân tại làng rau thơm Trà Quế thanh bình và tận hưởng sáng sớm thư thái bên bờ cát trắng, cà phê gió biển An Bàng.',
+        p5_time: 'Xuyên suốt hành trình',
+        p5_title: 'Tinh Hoa Ẩm Thực Phố Cổ',
+        p5_desc: 'Thưởng thức trọn bộ đặc sản trứ danh: Mì Quảng tôm thịt, Cao Lầu, Cơm Gà Hội An, Bánh Mì giòn thơm và Nước Mót thảo mộc thanh mát.',
+        sec_food_kicker: 'BẢN SẮC XỨ QUẢNG',
+        food_title: 'Ẩm thực Phố Cổ & Làng nghề Thủ công',
+        food_left_title: 'Ẩm thực Phố Cổ',
+        food_left_desc: 'Mỗi món ăn tại Hội An đều kết tinh từ nguồn rau thơm Trà Quế tươi sạch và công thức gia truyền hàng trăm năm:',
+        food_item_1: '<strong>Mì Quảng &amp; Cao Lầu:</strong> Sợi mì đặc trưng ăn kèm tôm thịt, xá xíu, bánh tráng nướng và rau sống.',
+        food_item_2: '<strong>Cơm Gà &amp; Bánh Mì Hội An:</strong> Cơm nấu nước luộc gà vàng ươm và ổ bánh mì giòn rụm đậm đà nhân thịt.',
+        food_item_3: '<strong>Nước Mót thảo mộc &amp; Cà phê phin:</strong> Thức uống chanh sả cánh sen thanh mát giữa lòng phố cổ.',
+        food_right_title: 'Làng nghề Thủ công',
+        food_right_desc: 'Dạo qua Chợ đêm và các xưởng nghề ven sông, du khách sẽ cảm nhận rõ đôi bàn tay tài hoa của nghệ nhân Hội An:',
+        craft_item_1: '<strong>Đèn lồng Hội An:</strong> Khung tre uốn thủ công bọc lụa tơ tằm rực rỡ, biểu tượng đêm rằm phố cổ.',
+        craft_item_2: '<strong>Gốm Thanh Hà:</strong> Làng gốm đất nung hơn 500 năm tuổi với các sản phẩm chuốt tay mộc mạc, tinh tế.',
+        craft_item_3: '<strong>Quạt giấy &amp; Lụa tơ tằm:</strong> Quạt giấy vẽ tay và dịch vụ may đo áo dài truyền thống lấy nhanh.',
+        sec_gallery_kicker: 'BỘ SƯU TẬP HÌNH ẢNH AI',
+        gallery_title: 'Thư viện ảnh AI Hội An',
+        gallery_hint: 'Nhấn vào ảnh để phóng to (Lightbox) hoặc tải ảnh thử nghiệm',
+        sec_poster_kicker: 'TRƯNG BÀY ÁP PHÍCH QUẢNG BÁ',
+        poster_title: 'Áp Phích Hội An — Tinh Hoa Văn Hóa Ẩm Thực',
+        poster_fb_btn: 'Chọn ảnh ảnh ap phích.jpg từ máy để xem trực tiếp',
+        zoom_label: 'Phóng to',
+        badge_1: '🏮 Đèn Lồng Phố Cổ',
+        badge_2: '🍜 Mì Quảng Tôm Thịt',
+        badge_3: '🥖 Bánh Mì Hội An',
+        badge_4: '🍗 Cơm Gà Hội An',
+        badge_5: '🪷 Nước Mót Thảo Mộc',
+        badge_6: '🍽️ Mâm Đặc Sản Phố Cổ',
+        sec_video_kicker: 'TRUYỀN THÔNG ĐA PHƯƠNG TIỆN',
+        video_title: 'Video ngắn & Phụ đề',
+        video_fb_title: 'Video giới thiệu Hội An (Có phụ đề)',
+        video_fb_desc: 'Đặt tệp video vào <code class="text-goldLight">assets/hoian-video.mp4</code> &amp; phụ đề <code class="text-goldLight">assets/subtitles.vtt</code>, hoặc dán link YouTube bên dưới để xem trực tiếp.',
+        yt_placeholder: 'Dán link YouTube để xem thử (tùy chọn)...',
+        yt_btn: 'Nhúng YouTube',
+        sec_game_kicker: 'TRẢI NGHIỆM TƯƠNG TÁC',
+        game_title: 'Trò chơi quảng bá',
+        game_card_title: 'Hội An Fight — Game Đối Kháng 16-Bit PvP',
+        game_desc: 'Hóa thân thành các nhân vật đặc trưng của phố cổ Hội An, sử dụng 3 tuyệt chiêu riêng biệt (Đánh xa, Đánh gần, Tuyệt chiêu cuối) trên sàn đấu Phố Cổ &amp; Chùa Cầu. Hỗ trợ chế độ 1P đấu Máy và 2P PvP cùng bàn phím.',
+        game_btn_arcade: 'Chơi Hội An Fight (hoian_fight.html)',
+        game_btn_quiz: 'Chơi Mini-Game Đố Vui Hội An (5 câu)',
+        sec_visit_kicker: 'CẨM NANG CHUYẾN ĐI',
+        visit_title: 'Hướng dẫn & Mẹo du lịch',
+        visit_1: '<strong>Mùa đẹp nhất:</strong> Tháng 2 – Tháng 4 (thời tiết mát mẻ, nắng dịu, ít mưa, lý tưởng để dạo phố cổ và tắm biển An Bàng).',
+        visit_2: '<strong>Di chuyển từ Đà Nẵng:</strong> Khởi hành từ Sân bay Quốc tế Đà Nẵng bằng Grab hoặc xe riêng mất khoảng 45 phút; trong phố cổ nên đi bộ hoặc đạp xe.',
+        visit_3: '<strong>Chuẩn bị hành trang:</strong> Kem chống nắng, trang phục nhẹ thoáng mát, mũ rộng vành và giày đi bộ êm chân.',
+        visit_4: '<strong>Lưu ý văn hóa:</strong> Nên đặt trước vé tham quan Thánh địa Mỹ Sơn và bàn ăn ven sông; tôn trọng phong tục bản địa và giữ gìn vệ sinh di sản.',
+        sec_map_kicker: 'BẢN ĐỒ & TẠO HÌNH NHÂN VẬT',
+        map_title: 'Bản đồ lịch trình 3N2Đ & Character Sheet',
+        map_cap_1: 'Bản đồ du lịch Hội An 3 Ngày 2 Đêm (Khởi hành từ Sân bay Quốc tế Đà Nẵng)',
+        map_fb_hint: 'Đặt ảnh bản đồ tại đường dẫn dưới đây:',
+        map_cap_2: 'Bảng thiết kế 6 nhân vật 16-Bit (Character Sheet)',
+        char_fb_hint: 'Trưng bày bộ Sprite Calibration 128×128px cho 6 nhân vật Hội An Fight:',
+        sec_slides_kicker: 'BÁO CÁO TỔNG KẾT',
+        slides_title: 'Bài thuyết trình cuối kỳ',
+        slides_open_btn: 'Mở bài thuyết trình',
+        slides_upload_btn: 'Chọn tệp PPT / PDF / Ảnh Slide',
+        slides_ph_title: 'Khung gắn bài thuyết trình (PowerPoint / Canva / Google Slides)',
+        slides_ph_desc: 'Dán link chia sẻ <strong>Canva / Google Slides</strong> (hoặc mã nhúng <code>&lt;iframe&gt;</code>) vào ô bên dưới, hoặc lưu bài thuyết trình của bạn thành <code class="text-goldLight">assets/presentation.pdf</code> khi đưa lên GitHub Pages.',
+        slides_url_ph: 'Dán link Canva, Google Slides hoặc mã <iframe>...',
+        slides_embed_btn: 'Gắn Slide',
+        slides_pick_local: 'Chọn tệp .PDF / .PPTX / ảnh slide từ máy tính',
+        slide_prev: 'Trước',
+        slide_next: 'Tiếp',
+        footer_sub: 'Hội An Cultural Tourism Showcase • Ứng dụng AI trong truyền thông đa phương tiện',
+        quiz_modal_title: 'Đố Vui Văn Hóa Hội An',
+        quiz_replay: 'Chơi lại',
+        previewer_btn: 'Nạp thử ảnh/video',
+        previewer_title: 'Xem trước tệp cục bộ',
+        previewer_desc: 'Chọn ảnh/video từ máy để xem trực tiếp trên trang. Khi đăng GitHub Pages, đặt tệp vào thư mục assets/.',
+        hide_toolbar_btn: '👁️ Ẩn thanh công cụ (Chế độ trình chiếu)'
+      },
+      en: {
+        nav_history: 'History',
+        nav_places: 'Places',
+        nav_food: 'Food & Crafts',
+        nav_gallery: 'AI Gallery',
+        nav_poster: 'Poster',
+        nav_video: 'Video',
+        nav_game: 'Game',
+        nav_visit: 'Visit',
+        nav_map: 'Map',
+        nav_slides: 'Slides',
+        hero_fb_btn: 'Load banner hero section.jpg full-width',
+        hero_btn_1: 'Explore Ancient Town',
+        hero_btn_2: 'View Poster',
+        hero_btn_3: 'Map & Characters',
+        hero_btn_4: 'Intro Video',
+        hero_btn_5: 'Games',
+        sec_history_kicker: 'THROUGH THE CENTURIES',
+        history_title: 'History & UNESCO Status',
+        history_desc: 'Flourishing as one of Southeast Asia’s premier international trading ports during the 16th–17th centuries, Hoi An Ancient Town blends Vietnamese, Chinese, Japanese, and European heritage. Preserved remarkably intact, its yin-yang tiled roofs and riverside alleys reflect timeless charm.',
+        hist_c1_title: '1999 UNESCO',
+        hist_c1_desc: 'Inscribed as a UNESCO World Heritage Site for its exceptionally preserved historic urban architecture.',
+        hist_c2_title: '16th–17th C. Port',
+        hist_c2_desc: 'A bustling hub for silk, ceramics, and spices along the Thu Bon and Hoai Rivers.',
+        hist_c3_title: 'Viet–Chinese–Japanese',
+        hist_c3_desc: 'Over 1,000 preserved timber houses, the Japanese Covered Bridge, and ornate assembly halls.',
+        sec_places_kicker: '3 DAYS 2 NIGHTS ITINERARY',
+        places_title: 'Five Places & Tastes to Know',
+        p1_time: 'Day 1 • Old Town',
+        p1_title: 'Japanese Bridge & Ancient Town',
+        p1_desc: 'Wander lantern-lit alleys, admire the 400-year-old Japanese Covered Bridge, Fujian Assembly Hall, and release river lanterns at dusk.',
+        p2_time: 'Day 2 • Morning',
+        p2_title: 'Bay Mau Coconut Forest',
+        p2_desc: 'Glide in traditional bamboo basket boats through lush water-coconut canals and enjoy lively local boat performances.',
+        p3_time: 'Day 2 • Afternoon',
+        p3_title: 'My Son Sanctuary',
+        p3_desc: 'Explore ancient Champa red-brick temple towers nestled in a verdant valley — a neighboring UNESCO World Heritage Site.',
+        p4_time: 'Day 2–3 • Nature',
+        p4_title: 'An Bang Beach & Tra Que Village',
+        p4_desc: 'Experience organic farming at Tra Que herb village and unwind by the white sands and coastal cafes of An Bang Beach.',
+        p5_time: 'Throughout the Trip',
+        p5_title: 'Culinary Heritage of Hoi An',
+        p5_desc: 'Savor iconic local flavors: Mi Quang noodles, Cao Lau, Hoi An Chicken Rice, crispy Banh Mi, and refreshing Mot herbal tea.',
+        sec_food_kicker: 'QUANG NAM IDENTITY',
+        food_title: 'Ancient Town Cuisine & Traditional Crafts',
+        food_left_title: 'Ancient Town Cuisine',
+        food_left_desc: 'Every Hoi An specialty combines fresh Tra Que herbs with centuries-old family recipes:',
+        food_item_1: '<strong>Mi Quang &amp; Cao Lau:</strong> Signature noodles paired with shrimp, pork, crispy rice crackers, and fresh herbs.',
+        food_item_2: '<strong>Chicken Rice &amp; Banh Mi:</strong> Fragrant turmeric chicken rice and world-famous crispy stuffed baguettes.',
+        food_item_3: '<strong>Mot Herbal Tea &amp; Phin Coffee:</strong> Cooling lotus-lemongrass herbal tea and rich Vietnamese drip coffee.',
+        food_right_title: 'Traditional Craft Villages',
+        food_right_desc: 'Exploring the Night Market and riverside workshops reveals generations of local artisan mastery:',
+        craft_item_1: '<strong>Hoi An Silk Lanterns:</strong> Hand-bent bamboo frames wrapped in vibrant silk, lighting up full-moon nights.',
+        craft_item_2: '<strong>Thanh Ha Pottery:</strong> A 500-year-old terracotta village famous for hand-thrown rustic ceramics.',
+        craft_item_3: '<strong>Paper Fans &amp; Silk Tailoring:</strong> Hand-painted folding fans and express 24-hour traditional Ao Dai tailoring.',
+        sec_gallery_kicker: 'AI VISUAL COLLECTION',
+        gallery_title: 'Hoi An AI Image Gallery',
+        gallery_hint: 'Click any image to zoom (Lightbox) or preview local files',
+        sec_poster_kicker: 'PROMOTIONAL POSTER EXHIBITION',
+        poster_title: 'Hoi An Poster — Culinary & Cultural Heritage',
+        poster_fb_btn: 'Select ảnh ap phích.jpg from device to preview',
+        zoom_label: 'Zoom',
+        badge_1: '🏮 Old Town Lanterns',
+        badge_2: '🍜 Mi Quang Noodles',
+        badge_3: '🥖 Hoi An Banh Mi',
+        badge_4: '🍗 Hoi An Chicken Rice',
+        badge_5: '🪷 Mot Herbal Tea',
+        badge_6: '🍽️ Heritage Platter',
+        sec_video_kicker: 'MULTIMEDIA STORYTELLING',
+        video_title: 'Short Video & Subtitles',
+        video_fb_title: 'Hoi An Promo Video (With Subtitles)',
+        video_fb_desc: 'Place your video at <code class="text-goldLight">assets/hoian-video.mp4</code> &amp; subtitles at <code class="text-goldLight">assets/subtitles.vtt</code>, or paste a YouTube link below.',
+        yt_placeholder: 'Paste a YouTube URL to preview (optional)...',
+        yt_btn: 'Embed YouTube',
+        sec_game_kicker: 'INTERACTIVE EXPERIENCE',
+        game_title: 'Promotional Game',
+        game_card_title: 'Hoi An Fight — 16-Bit Arcade PvP',
+        game_desc: 'Play as 6 iconic Hoi An characters with 3 unique skills each (Ranged, Melee, Ultimate) across the Ancient Town &amp; Japanese Bridge arenas. Supports 1P vs AI and 2P local PvP.',
+        game_btn_arcade: 'Play Hoi An Fight (hoian_fight.html)',
+        game_btn_quiz: 'Play Hoi An Cultural Quiz (5 Questions)',
+        sec_visit_kicker: 'TRAVEL HANDBOOK',
+        visit_title: 'How to Visit & Travel Tips',
+        visit_1: '<strong>Best Season:</strong> February – April (cool, dry weather with gentle sunshine, ideal for walking and An Bang Beach).',
+        visit_2: '<strong>From Da Nang Airport:</strong> 45-minute ride via Grab or private car; walk or cycle inside the pedestrian Old Town.',
+        visit_3: '<strong>What to Pack:</strong> Sunscreen, breathable lightweight clothing, sun hat, and comfortable walking shoes.',
+        visit_4: '<strong>Cultural Etiquette:</strong> Pre-book My Son Sanctuary tickets and riverside tables; respect local customs and keep the town clean.',
+        sec_map_kicker: 'ITINERARY & CHARACTER DESIGN',
+        map_title: '3D2N Travel Map & Character Sheet',
+        map_cap_1: 'Hoi An 3-Day 2-Night Illustrated Travel Map (From Da Nang Airport)',
+        map_fb_hint: 'Place your map image at the path below:',
+        map_cap_2: '6-Hero 16-Bit Sprite Calibration / Character Sheet',
+        char_fb_hint: 'Showcase of the 128×128px Sprite Sheet for Hoi An Fight:',
+        sec_slides_kicker: 'FINAL SUMMARY',
+        slides_title: 'Term Project Presentation',
+        slides_open_btn: 'Open Presentation',
+        slides_upload_btn: 'Upload PPT / PDF / Slide Images',
+        slides_ph_title: 'Attach Your Presentation (PowerPoint / Canva / Google Slides)',
+        slides_ph_desc: 'Paste your <strong>Canva / Google Slides</strong> share link (or <code>&lt;iframe&gt;</code> embed code) below, or save your deck as <code class="text-goldLight">assets/presentation.pdf</code> for GitHub Pages.',
+        slides_url_ph: 'Paste Canva, Google Slides URL or <iframe> code...',
+        slides_embed_btn: 'Embed Slides',
+        slides_pick_local: 'Choose .PDF / .PPTX / slide images from device',
+        slide_prev: 'Prev',
+        slide_next: 'Next',
+        footer_sub: 'Hoi An Cultural Tourism Showcase • AI Multimedia Term Project',
+        quiz_modal_title: 'Hoi An Cultural Quiz',
+        quiz_replay: 'Play Again',
+        previewer_btn: 'Load Local Files',
+        previewer_title: 'Local Asset Previewer',
+        previewer_desc: 'Pick local images or MP4 video from your device to preview live. For GitHub Pages, place files in assets/.',
+        hide_toolbar_btn: '👁️ Hide Toolbar (Presentation Mode)'
+      }
+    };
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (I18N[lang][key]) el.innerHTML = I18N[lang][key];
+      });
+
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (I18N[lang][key]) el.placeholder = I18N[lang][key];
+      });
+
+      renderGalleryCaptions();
+    }
+
+    bindEvent('langToggleBtn', 'click', () => {
+      applyLanguage(currentLang === 'vi' ? 'en' : 'vi');
+    });
+
+    bindEvent('mobileMenuBtn', 'click', () => {
+      const mobileMenu = document.getElementById('mobileMenu');
+      if (mobileMenu) mobileMenu.classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        const mobileMenu = document.getElementById('mobileMenu');
+        if (mobileMenu) mobileMenu.classList.add('hidden');
+      });
+    });
+
+    /* -----------------------------------------------------------------------
+       2. GALLERY (7 AI IMAGES + LIGHTBOX)
+       ----------------------------------------------------------------------- */
+    const GALLERY_ITEMS = [
+      { id: 1, file: 'assets/gallery-1.jpg', vi: 'Chùa Cầu Hội An', en: 'Japanese Covered Bridge', emoji: '🌉' },
+      { id: 2, file: 'assets/gallery-2.jpg', vi: 'Phố cổ lúc hoàng hôn', en: 'Ancient Town at Sunset', emoji: '🌅' },
+      { id: 3, file: 'assets/gallery-3.jpg', vi: 'Hội quán Phúc Kiến', en: 'Fujian Assembly Hall', emoji: '🏯' },
+      { id: 4, file: 'assets/gallery-4.jpg', vi: 'Đèn lồng sông Hoài', en: 'Hoai River Lanterns', emoji: '🏮' },
+      { id: 5, file: 'assets/gallery-5.jpg', vi: 'Rừng dừa Bảy Mẫu', en: 'Bay Mau Coconut Forest', emoji: '🌴' },
+      { id: 6, file: 'assets/gallery-6.jpg', vi: 'Thánh địa Mỹ Sơn', en: 'My Son Sanctuary', emoji: '🏛️' },
+      { id: 7, file: 'assets/gallery-7.jpg', vi: 'Biển An Bàng', en: 'An Bang Beach', emoji: '🏖️' }
+    ];
+
+    function initGallery() {
+      const grid = document.getElementById('galleryGrid');
+      if (!grid) return;
+      grid.innerHTML = GALLERY_ITEMS.map(item => `
+        <figure class="group bg-pearl/40 rounded-2xl overflow-hidden border border-aqua/70 hover:border-teal shadow-sm hover:shadow-md transition cursor-pointer"
+          onclick="openLightboxFromElement('galImg-${item.id}', 'galFb-${item.id}', getGalleryCaption(${item.id}))">
+          <div class="relative aspect-[4/3] w-full bg-navy overflow-hidden">
+            <img id="galImg-${item.id}" src="${item.file}" alt="${item.vi}"
+              class="w-full h-full object-cover transition duration-500 group-hover:scale-105"
+              onload="this.classList.remove('hidden'); document.getElementById('galFb-${item.id}').classList.add('hidden');"
+              onerror="this.classList.add('hidden'); document.getElementById('galFb-${item.id}').classList.remove('hidden');" />
+            <div id="galFb-${item.id}"
+              class="w-full h-full flex flex-col items-center justify-center p-4 text-center text-pearl"
+              style="background: linear-gradient(145deg, #0C2B3E 0%, #071B2B 100%);">
+              <span class="text-3xl mb-2">${item.emoji}</span>
+              <span class="font-serif text-sm font-semibold text-aqua mb-1" id="galFbTitle-${item.id}">${item.vi}</span>
+              <code class="text-[10px] px-2.5 py-0.5 rounded-full bg-black/35 text-pearl/75 border border-aqua/20">${item.file}</code>
+            </div>
+          </div>
+          <figcaption id="galCap-${item.id}" class="px-4 py-3 text-xs sm:text-sm font-semibold text-navy text-center">
+            ${item.vi}
+          </figcaption>
+        </figure>
+      `).join('');
+    }
+
+    function getGalleryCaption(id) {
+      const item = GALLERY_ITEMS.find(x => x.id === id);
+      return item ? item[currentLang] : '';
+    }
+
+    function renderGalleryCaptions() {
+      GALLERY_ITEMS.forEach(item => {
+        const cap = document.getElementById(`galCap-${item.id}`);
+        const fb = document.getElementById(`galFbTitle-${item.id}`);
+        if (cap) cap.textContent = item[currentLang];
+        if (fb) fb.textContent = item[currentLang];
+      });
+    }
+
+    function openLightboxFromElement(imgId, fallbackId, caption) {
+      const imgEl = document.getElementById(imgId);
+      const lbModal = document.getElementById('lightboxModal');
+      if (!imgEl || !lbModal || imgEl.classList.contains('hidden') || !imgEl.src) return;
+      document.getElementById('lightboxImg').src = imgEl.src;
+      document.getElementById('lightboxCaption').textContent = caption;
+      lbModal.classList.remove('hidden');
+    }
+
+    function closeLightbox() {
+      const lbModal = document.getElementById('lightboxModal');
+      if (lbModal) lbModal.classList.add('hidden');
+    }
+
+    /* -----------------------------------------------------------------------
+       3. VIDEO FALLBACK & YOUTUBE EMBED
+       ----------------------------------------------------------------------- */
+    const mainVideo = document.getElementById('mainVideo');
+    const videoFallback = document.getElementById('videoFallback');
+    const youtubeIframe = document.getElementById('youtubeIframe');
+
+    if (mainVideo && videoFallback) {
+      mainVideo.addEventListener('error', () => {
+        videoFallback.classList.remove('hidden');
+      }, true);
+    }
+
+    bindEvent('loadYtBtn', 'click', () => {
+      const ytInput = document.getElementById('ytUrlInput');
+      if (!ytInput || !youtubeIframe || !mainVideo || !videoFallback) return;
+      const rawUrl = ytInput.value.trim();
+      if (!rawUrl) return;
+      const match = rawUrl.match(/(?:v=|youtu\.be\/|embed\/)([A-Za-z0-9_-]{11})/);
+      if (match && match[1]) {
+        youtubeIframe.src = `https://www.youtube.com/embed/${match[1]}`;
+        youtubeIframe.classList.remove('hidden');
+        mainVideo.classList.add('hidden');
+        videoFallback.classList.add('hidden');
+      }
+    });
+
+    /* -----------------------------------------------------------------------
+       4. CUSTOM PRESENTATION EMBED & FILE LOADER (PPT / PDF / CANVA / SLIDES)
+       ----------------------------------------------------------------------- */
+    const SAVED_PRESENTATION_URL = '';
+    const DEFAULT_PRESENTATION_FILE = 'assets/presentation.pdf';
+
+    let uploadedSlideImages = [];
+    let currentImgSlideIdx = 0;
+
+    function normalizePresentationUrl(rawInput) {
+      let url = rawInput.trim();
+      if (!url) return '';
+
+      const iframeSrcMatch = url.match(/src=["']([^"']+)["']/i);
+      if (iframeSrcMatch && iframeSrcMatch[1]) {
+        url = iframeSrcMatch[1];
+      }
+
+      if (url.includes('docs.google.com/presentation/d/')) {
+        const idMatch = url.match(/\/presentation\/d\/([a-zA-Z0-9_-]+)/);
+        if (idMatch && idMatch[1]) {
+          return `https://docs.google.com/presentation/d/${idMatch[1]}/embed?start=false&loop=false&delayms=3000`;
+        }
+      }
+
+      if (url.includes('canva.com/design/')) {
+        const cleanCanva = url.split('?')[0].replace(/\/(edit|watch)$/, '/view');
+        return `${cleanCanva}?embed`;
+      }
+
+      return url;
+    }
+
+    function showEmbeddedPresentation(url, externalHref) {
+      const iframe = document.getElementById('slidesIframe');
+      const placeholder = document.getElementById('slidesPlaceholder');
+      const imgViewer = document.getElementById('imageSlidesViewer');
+      const openLink = document.getElementById('openPresentationLink');
+      if (!iframe || !placeholder) return;
+
+      iframe.src = url;
+      iframe.classList.remove('hidden');
+      placeholder.classList.add('hidden');
+      if (imgViewer) imgViewer.classList.add('hidden');
+
+      if (openLink) {
+        openLink.href = externalHref || url;
+        openLink.classList.remove('hidden');
+      }
+    }
+
+    function renderImageSlide() {
+      if (!uploadedSlideImages.length) return;
+      const imgEl = document.getElementById('slideImageDisplay');
+      const counterEl = document.getElementById('imgSlideCounter');
+      if (imgEl) imgEl.src = uploadedSlideImages[currentImgSlideIdx];
+      if (counterEl) counterEl.textContent = `${currentImgSlideIdx + 1} / ${uploadedSlideImages.length}`;
+    }
+
+    function previewLocalPresentation(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+
+      const iframe = document.getElementById('slidesIframe');
+      const placeholder = document.getElementById('slidesPlaceholder');
+      const imgViewer = document.getElementById('imageSlidesViewer');
+      const openLink = document.getElementById('openPresentationLink');
+
+      if (files[0].type.startsWith('image/')) {
+        uploadedSlideImages = files.map(f => URL.createObjectURL(f));
+        currentImgSlideIdx = 0;
+        if (iframe) iframe.classList.add('hidden');
+        if (placeholder) placeholder.classList.add('hidden');
+        if (imgViewer) imgViewer.classList.remove('hidden');
+        if (openLink) openLink.classList.add('hidden');
+        renderImageSlide();
+        return;
+      }
+
+      const file = files[0];
+      const fileUrl = URL.createObjectURL(file);
+      const lowerName = file.name.toLowerCase();
+
+      if (lowerName.endsWith('.pdf')) {
+        showEmbeddedPresentation(fileUrl, fileUrl);
+        return;
+      }
+
+      if (iframe) iframe.classList.add('hidden');
+      if (imgViewer) imgViewer.classList.add('hidden');
+      if (placeholder) {
+        placeholder.classList.remove('hidden');
+        placeholder.innerHTML = `
+          <div class="text-4xl mb-3">📑</div>
+          <h3 class="font-serif text-lg sm:text-2xl font-bold text-goldLight mb-2">Đã chọn tệp: ${file.name}</h3>
+          <p class="text-xs sm:text-sm text-aqua/90 max-w-lg leading-relaxed mb-5">
+            Trình duyệt web không tự hiển thị trực tiếp định dạng nhị phân <code>.pptx</code> khi mở ngoại tuyến. Bạn có thể bấm nút bên dưới để tải/mở tệp, hoặc xuất PowerPoint sang <strong>PDF</strong> (<code>File → Save As → PDF</code>) để trình chiếu trực tiếp ngay trong khung này.
+          </p>
+          <div class="flex flex-wrap justify-center gap-3">
+            <a href="${fileUrl}" download="${file.name}"
+              class="px-5 py-2.5 rounded-full bg-gold hover:bg-goldLight text-navy font-bold text-xs transition">
+              ⬇️ Tải / Mở tệp ${file.name}
+            </a>
+            <label for="quickSlidesUpload"
+              class="px-5 py-2.5 rounded-full bg-teal hover:bg-tealDark text-white font-semibold text-xs transition cursor-pointer">
+              📎 Chọn tệp PDF hoặc ảnh Slide
+            </label>
+          </div>
+        `;
+      }
+      if (openLink) {
+        openLink.href = fileUrl;
+        openLink.download = file.name;
+        openLink.classList.remove('hidden');
+      }
+    }
+
+    async function initPresentation() {
+      if (SAVED_PRESENTATION_URL) {
+        const embedUrl = normalizePresentationUrl(SAVED_PRESENTATION_URL);
+        showEmbeddedPresentation(embedUrl, SAVED_PRESENTATION_URL);
+        return;
+      }
+
+      if (window.location.protocol.startsWith('http')) {
+        try {
+          const res = await fetch(DEFAULT_PRESENTATION_FILE, { method: 'HEAD' });
+          if (res.ok) {
+            showEmbeddedPresentation(DEFAULT_PRESENTATION_FILE, DEFAULT_PRESENTATION_FILE);
+          }
+        } catch (err) {
+          // Keep placeholder visible
+        }
+      }
+    }
+
+    bindEvent('loadSlidesUrlBtn', 'click', () => {
+      const input = document.getElementById('slidesUrlInput');
+      if (!input || !input.value.trim()) return;
+      const raw = input.value.trim();
+      const embedUrl = normalizePresentationUrl(raw);
+      showEmbeddedPresentation(embedUrl, raw.startsWith('http') ? raw : embedUrl);
+    });
+
+    bindEvent('prevImgSlideBtn', 'click', () => {
+      if (!uploadedSlideImages.length) return;
+      currentImgSlideIdx = (currentImgSlideIdx - 1 + uploadedSlideImages.length) % uploadedSlideImages.length;
+      renderImageSlide();
+    });
+
+    bindEvent('nextImgSlideBtn', 'click', () => {
+      if (!uploadedSlideImages.length) return;
+      currentImgSlideIdx = (currentImgSlideIdx + 1) % uploadedSlideImages.length;
+      renderImageSlide();
+    });
+
+    window.addEventListener('keydown', e => {
+      const quizModal = document.getElementById('quizModal');
+      const lightboxModal = document.getElementById('lightboxModal');
+      const quizHidden = !quizModal || quizModal.classList.contains('hidden');
+      const lbHidden = !lightboxModal || lightboxModal.classList.contains('hidden');
+
+      if (quizHidden && lbHidden && uploadedSlideImages.length > 0) {
+        if (e.key === 'ArrowRight') {
+          currentImgSlideIdx = (currentImgSlideIdx + 1) % uploadedSlideImages.length;
+          renderImageSlide();
+        } else if (e.key === 'ArrowLeft') {
+          currentImgSlideIdx = (currentImgSlideIdx - 1 + uploadedSlideImages.length) % uploadedSlideImages.length;
+          renderImageSlide();
+        }
+      } else if (e.key === 'Escape') {
+        closeLightbox();
+        if (quizModal) quizModal.classList.add('hidden');
+      }
+    });
+
+    /* -----------------------------------------------------------------------
+       5. INTERACTIVE 5-QUESTION HỘI AN QUIZ MINI-GAME
+       ----------------------------------------------------------------------- */
+    const QUIZ_DATA = [
+      {
+        vi: { q: 'Phố cổ Hội An được UNESCO công nhận là Di sản Văn hóa Thế giới vào năm nào?', opts: ['1995', '1999', '2003', '2010'], ans: 1, exp: 'Chính xác! Hội An được UNESCO công nhận vào năm 1999.' },
+        en: { q: 'In which year was Hoi An Ancient Town inscribed as a UNESCO World Heritage Site?', opts: ['1995', '1999', '2003', '2010'], ans: 1, exp: 'Correct! Hoi An was inscribed by UNESCO in 1999.' }
+      },
+      {
+        vi: { q: 'Thức uống thảo mộc nổi tiếng có cánh hoa sen trang trí trên ly tại phố cổ Hội An là gì?', opts: ['Trà sữa', 'Nước Mót', 'Cà phê trứng', 'Sâm dứa'], ans: 1, exp: 'Tuyệt vời! Nước Mót thảo mộc chanh sả cánh sen là thức uống đặc trưng của Hội An.' },
+        en: { q: 'Which famous Hoi An herbal drink is served with a fresh lotus petal on top?', opts: ['Milk Tea', 'Mot Herbal Tea', 'Egg Coffee', 'Pandan Tea'], ans: 1, exp: 'Great! Mot Herbal Tea is an iconic refreshing drink in Hoi An.' }
+      },
+      {
+        vi: { q: 'Trải nghiệm chèo thuyền thúng nổi tiếng nằm ở địa điểm nào trong lịch trình Ngày 2?', opts: ['Rừng dừa Bảy Mẫu', 'Biển An Bàng', 'Chùa Cầu', 'Chợ đêm'], ans: 0, exp: 'Đúng rồi! Rừng dừa Bảy Mẫu (Cẩm Thanh) nổi tiếng với trải nghiệm thuyền thúng.' },
+        en: { q: 'Where can you experience traditional bamboo basket boats on Day 2?', opts: ['Bay Mau Coconut Forest', 'An Bang Beach', 'Japanese Bridge', 'Night Market'], ans: 0, exp: 'Correct! Bay Mau Coconut Forest is famous for basket boat rides.' }
+      },
+      {
+        vi: { q: 'Thời điểm lý tưởng nhất trong năm để du lịch Hội An (mát mẻ, ít mưa) là khi nào?', opts: ['Tháng 10 – 12', 'Tháng 2 – 4', 'Tháng 6 – 8', 'Tháng 9 – 11'], ans: 1, exp: 'Chuẩn xác! Tháng 2 đến tháng 4 có thời tiết mát mẻ và ít mưa nhất.' },
+        en: { q: 'What is the best season to visit Hoi An for cool, dry weather?', opts: ['Oct – Dec', 'Feb – Apr', 'Jun – Aug', 'Sep – Nov'], ans: 1, exp: 'Spot on! February to April offers the most pleasant weather.' }
+      },
+      {
+        vi: { q: 'Làng nghề gốm đất nung hơn 500 năm tuổi tại Hội An có tên là gì?', opts: ['Bát Tràng', 'Thanh Hà', 'Bầu Trúc', 'Chu Đậu'], ans: 1, exp: 'Hoàn hảo! Làng gốm Thanh Hà là làng nghề truyền thống nổi tiếng của Hội An.' },
+        en: { q: 'What is the name of Hoi An’s 500-year-old traditional terracotta pottery village?', opts: ['Bat Trang', 'Thanh Ha', 'Bau Truc', 'Chu Dau'], ans: 1, exp: 'Perfect! Thanh Ha Pottery Village is a celebrated craft heritage of Hoi An.' }
+      }
+    ];
+
+    let quizIdx = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+
+    function startQuiz() {
+      const quizModal = document.getElementById('quizModal');
+      const quizBody = document.getElementById('quizBody');
+      const quizResult = document.getElementById('quizResult');
+      if (!quizModal || !quizBody || !quizResult) return;
+
+      quizIdx = 0;
+      quizScore = 0;
+      quizBody.classList.remove('hidden');
+      quizResult.classList.add('hidden');
+      quizModal.classList.remove('hidden');
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      quizAnswered = false;
+      const item = QUIZ_DATA[quizIdx][currentLang];
+      document.getElementById('quizProgress').textContent = currentLang === 'vi'
+        ? `Câu ${quizIdx + 1} / ${QUIZ_DATA.length}`
+        : `Question ${quizIdx + 1} / ${QUIZ_DATA.length}`;
+      document.getElementById('quizScoreLive').textContent = currentLang === 'vi'
+        ? `Điểm: ${quizScore}`
+        : `Score: ${quizScore}`;
+      document.getElementById('quizQuestion').textContent = item.q;
+
+      document.getElementById('quizFeedback').classList.add('hidden');
+      document.getElementById('quizNextBtn').classList.add('hidden');
+
+      const optsDiv = document.getElementById('quizOptions');
+      optsDiv.innerHTML = item.opts.map((opt, idx) => `
+        <button type="button" onclick="selectQuizOption(${idx})"
+          class="quiz-opt w-full text-left px-4 py-3 rounded-xl border border-navy/15 bg-pearl/40 hover:border-teal text-sm font-medium transition cursor-pointer">
+          ${opt}
+        </button>
+      `).join('');
+    }
+
+    function selectQuizOption(idx) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      const item = QUIZ_DATA[quizIdx][currentLang];
+      const buttons = document.querySelectorAll('.quiz-opt');
+      const feedback = document.getElementById('quizFeedback');
+
+      buttons.forEach((btn, i) => {
+        btn.disabled = true;
+        if (i === item.ans) {
+          btn.classList.add('bg-teal/15', 'border-teal', 'text-navy', 'font-bold');
+        } else if (i === idx) {
+          btn.classList.add('bg-red-50', 'border-red-500', 'text-red-800');
+        }
+      });
+
+      if (idx === item.ans) {
+        quizScore++;
+        feedback.className = 'mt-4 p-3 rounded-xl text-xs sm:text-sm font-medium bg-aqua/30 text-navy border border-teal/40';
+      } else {
+        feedback.className = 'mt-4 p-3 rounded-xl text-xs sm:text-sm font-medium bg-amber-50 text-navy border border-gold/50';
+      }
+      feedback.textContent = item.exp;
+      feedback.classList.remove('hidden');
+
+      document.getElementById('quizScoreLive').textContent = currentLang === 'vi'
+        ? `Điểm: ${quizScore}`
+        : `Score: ${quizScore}`;
+
+      const nextBtn = document.getElementById('quizNextBtn');
+      nextBtn.textContent = quizIdx === QUIZ_DATA.length - 1
+        ? (currentLang === 'vi' ? 'Xem kết quả →' : 'View Result →')
+        : (currentLang === 'vi' ? 'Tiếp theo →' : 'Next →');
+      nextBtn.classList.remove('hidden');
+    }
+
+    bindEvent('quizNextBtn', 'click', () => {
+      quizIdx++;
+      if (quizIdx < QUIZ_DATA.length) {
+        renderQuizQuestion();
+      } else {
+        document.getElementById('quizBody').classList.add('hidden');
+        document.getElementById('quizResult').classList.remove('hidden');
+        const isPerfect = quizScore >= 4;
+        document.getElementById('quizBadgeEmoji').textContent = isPerfect ? '🏮🏆' : '🏮✨';
+        document.getElementById('quizRankTitle').textContent = isPerfect
+          ? (currentLang === 'vi' ? 'Đại Sứ Đèn Lồng Hội An!' : 'Hoi An Lantern Ambassador!')
+          : (currentLang === 'vi' ? 'Lữ Khách Phố Cổ!' : 'Ancient Town Explorer!');
+        document.getElementById('quizScoreFinal').textContent = currentLang === 'vi'
+          ? `Bạn đã trả lời đúng ${quizScore} / ${QUIZ_DATA.length} câu hỏi về di sản Hội An.`
+          : `You answered ${quizScore} / ${QUIZ_DATA.length} questions correctly.`;
+      }
+    });
+
+    bindEvent('openQuizBtn', 'click', startQuiz);
+    bindEvent('quizReplayBtn', 'click', startQuiz);
+    bindEvent('closeQuizBtn', 'click', () => {
+      const quizModal = document.getElementById('quizModal');
+      if (quizModal) quizModal.classList.add('hidden');
+    });
+
+    /* -----------------------------------------------------------------------
+       6. LOCAL PREVIEW HELPERS (KEPT SAFE IN CASE INPUTS ARE USED)
+       ----------------------------------------------------------------------- */
+    function previewLocalImage(event, imgId, fallbackId) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      const img = document.getElementById(imgId);
+      if (img) {
+        img.src = url;
+        img.classList.remove('hidden');
+      }
+      const fb = document.getElementById(fallbackId);
+      if (fb) fb.classList.add('hidden');
+    }
+
+    function previewLocalVideo(event) {
+      const file = event.target.files[0];
+      if (!file || !mainVideo) return;
+      const url = URL.createObjectURL(file);
+      if (youtubeIframe) youtubeIframe.classList.add('hidden');
+      if (videoFallback) videoFallback.classList.add('hidden');
+      mainVideo.classList.remove('hidden');
+      document.getElementById('videoSource').src = url;
+      mainVideo.load();
+    }
+
+    function previewLocalGallery(event) {
+      const files = Array.from(event.target.files).slice(0, 7);
+      files.forEach((file, idx) => {
+        const url = URL.createObjectURL(file);
+        const img = document.getElementById(`galImg-${idx + 1}`);
+        const fb = document.getElementById(`galFb-${idx + 1}`);
+        if (img && fb) {
+          img.src = url;
+          img.classList.remove('hidden');
+          fb.classList.add('hidden');
+        }
+      });
+    }
+
+    /* -----------------------------------------------------------------------
+       INITIALIZE ON LOAD
+       ----------------------------------------------------------------------- */
+    window.onload = function () {
+      initGallery();
+      initPresentation();
+      applyLanguage('vi');
+    };
+  </script>
+</body>
+</html>
