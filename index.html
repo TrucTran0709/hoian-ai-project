@@ -115,218 +115,17 @@
     ::-webkit-scrollbar-thumb { background: #167D8D; border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: #071B2B; }
   </style>
-
-  <style id="premium-2026-refresh">
-    :root {
-      --ha-ink: #102d36;
-      --ha-deep: #071d2a;
-      --ha-teal: #167d82;
-      --ha-teal-light: #55aaa4;
-      --ha-gold: #c99b55;
-      --ha-cream: #faf7f0;
-      --ha-shadow: 0 18px 50px rgba(7, 29, 42, .12);
-    }
-    html { scroll-padding-top: 5.5rem; }
-    body {
-      color: var(--ha-ink);
-      background: var(--ha-cream);
-      text-rendering: optimizeLegibility;
-      -webkit-font-smoothing: antialiased;
-    }
-    ::selection { background: #b9e4e8; color: var(--ha-deep); }
-    a, button, label[for] { -webkit-tap-highlight-color: transparent; }
-    a:focus-visible, button:focus-visible, input:focus-visible, label[for]:focus-visible {
-      outline: 3px solid rgba(201,155,85,.9);
-      outline-offset: 3px;
-    }
-
-    /* Navigation bar */
-    header.fixed {
-      background: rgba(7,29,42,.88) !important;
-      border-bottom: 1px solid rgba(185,228,232,.2) !important;
-      box-shadow: 0 8px 32px rgba(0,0,0,.16) !important;
-      backdrop-filter: blur(18px) saturate(150%);
-      -webkit-backdrop-filter: blur(18px) saturate(150%);
-    }
-    header nav a { position: relative; transition: color .2s ease; }
-    header nav a::after {
-      content: ""; position: absolute; height: 1px; left: 0; right: 100%; bottom: -.35rem;
-      background: #e5c17a; transition: right .25s ease;
-    }
-    header nav a:hover::after { right: 0; }
-    #mobileMenu { background: rgba(7,29,42,.98) !important; }
-
-    /* Hero banner: cinematic slow pan/zoom plus readable overlay */
-    #top { background: var(--ha-deep) !important; }
-    #top > div:first-child { position: relative; overflow: hidden; isolation: isolate; }
-    #heroBannerImg {
-      display: block;
-      width: 100%;
-      height: clamp(340px, 66vw, 690px) !important;
-      max-height: 78vh !important;
-      min-height: 300px;
-      object-fit: cover;
-      object-position: center 48%;
-      transform-origin: center;
-      animation: hoiAnBannerDrift 22s ease-in-out infinite alternate;
-      filter: saturate(.94) contrast(1.04);
-      will-change: transform;
-    }
-    #top > div:first-child::after {
-      content: "";
-      position: absolute; inset: 0; z-index: 1; pointer-events: none;
-      background: linear-gradient(90deg, rgba(5,24,33,.46), transparent 68%),
-                  linear-gradient(0deg, rgba(5,24,33,.42), transparent 52%);
-    }
-    #heroBannerFallback {
-      min-height: 420px;
-      background:
-        radial-gradient(circle at 78% 20%, rgba(255,255,255,.28), transparent 23%),
-        linear-gradient(120deg,#f4e8d2 0%,#e8d4ae 42%,#28777a 76%,#071d2a 100%) !important;
-    }
-    #heroBannerFallback h1 {
-      font-size: clamp(3.3rem, 8vw, 7rem) !important;
-      line-height: .98 !important;
-      letter-spacing: .045em;
-    }
-    #top > div:nth-last-child(2) {
-      background: #071d2a !important;
-      border-top: 1px solid rgba(229,193,122,.28) !important;
-      padding-block: 1.15rem !important;
-    }
-
-    /* All action controls use a consistent rounded language */
-    button, a[ class*="bg-"], label[for] {
-      border-radius: 9999px !important;
-    }
-    button, a[href], label[for] {
-      transition: transform .22s ease, box-shadow .22s ease, background-color .22s ease, border-color .22s ease;
-    }
-    button:hover:not(:disabled), a[href]:hover, label[for]:hover {
-      transform: translateY(-2px);
-    }
-    button:active:not(:disabled), a[href]:active {
-      transform: translateY(0) scale(.985);
-    }
-    button:disabled { cursor: not-allowed; }
-    #mobileMenu a { border-radius: 9999px !important; }
-    #top a[href^="#"] {
-      min-height: 44px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 7px 20px rgba(0,0,0,.15);
-    }
-
-    /* Refined section rhythm */
-    body > section:not(#top) {
-      padding-top: clamp(3.8rem, 7vw, 6rem) !important;
-      padding-bottom: clamp(3.8rem, 7vw, 6rem) !important;
-    }
-    #history, #food, #gallery, #poster, #video, #slides { background: #fffdf8 !important; }
-    #places, #visit, #map { background: #f0f5f1 !important; }
-    body > section:not(#top) h2 { line-height: 1.18; letter-spacing: -.025em; text-wrap: balance; }
-    body > section:not(#top) .w-16.h-1 { width: 3.2rem !important; height: 3px !important; }
-
-    /* Cards */
-    #history .grid > div, #places article, #food > div > div > div,
-    #visit .bg-white, #map figure, #gallery figure {
-      border-radius: 1.25rem !important;
-      border-color: rgba(22,125,130,.16) !important;
-      box-shadow: 0 5px 20px rgba(7,29,42,.045);
-      transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
-    }
-    #history .grid > div:hover, #places article:hover,
-    #food > div > div > div:hover, #visit .bg-white:hover, #map figure:hover,
-    #gallery figure:hover {
-      transform: translateY(-5px);
-      box-shadow: var(--ha-shadow);
-      border-color: rgba(22,125,130,.4) !important;
-    }
-    #places article, #gallery figure { overflow: hidden; }
-    #gallery img, #places img, #food img { transition: transform .6s ease; }
-    #gallery figure:hover img, #places article:hover img, #food > div > div > div:hover img {
-      transform: scale(1.035);
-    }
-    #poster img, #map img { border-radius: 1rem; }
-    #video > div > div, #slideDeckBox { border-radius: 1.35rem !important; overflow: hidden; }
-    #lightboxModal > div, #quizModal > div {
-      border-radius: 1.35rem !important;
-      box-shadow: 0 24px 80px rgba(0,0,0,.32);
-    }
-    footer { background: #061e2a !important; border-top: 1px solid rgba(229,193,122,.28); }
-
-    /* Subtle reveal */
-    .ha-reveal { opacity: 0; transform: translateY(16px); transition: opacity .65s ease, transform .65s ease; }
-    .ha-reveal.ha-visible { opacity: 1; transform: none; }
-    @keyframes hoiAnBannerDrift {
-      0% { transform: scale(1.015) translate3d(calc(-.3% + var(--pointer-x, 0px)), var(--pointer-y, 0px), 0); }
-      50% { transform: scale(1.075) translate3d(calc(.5% + var(--pointer-x, 0px)), calc(-1% + var(--pointer-y, 0px)), 0); }
-      100% { transform: scale(1.035) translate3d(calc(-.5% + var(--pointer-x, 0px)), calc(.5% + var(--pointer-y, 0px)), 0); }
-    }
-    @media (max-width: 640px) {
-      #heroBannerImg { height: 48vh !important; min-height: 260px; max-height: 54vh !important; }
-      #heroBannerFallback { min-height: 0; padding-block: 3rem !important; }
-      body > section:not(#top) { padding-block: 3.25rem !important; }
-      #top > div:nth-last-child(2) { padding-block: .85rem !important; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-      #heroBannerImg { animation: none !important; }
-      .ha-reveal { opacity: 1; transform: none; }
-    }
+    <style>
+  /* Ẩn mục Bài thuyết trình cuối kỳ */
+  #slides {
+      display: none !important;
+  }
+  
+  /* Ẩn nút điều hướng đến mục này */
+  a[href="#slides"] {
+      display: none !important;
+  }
   </style>
-
-
-<style id="sealosca-inspired-redesign">
-:root{--brand-ink:#172b32;--brand-teal:#167b78;--brand-teal-dark:#105b5a;--brand-sand:#f5f1e8;--brand-coral:#d98562;--brand-line:#e5e8e3;--brand-gold:#d8b779}
-html{scroll-behavior:smooth;scroll-padding-top:92px}
-body{background:#fbfaf7;color:var(--brand-ink);font-family:'Be Vietnam Pro',sans-serif;letter-spacing:-.012em}
-header{background:rgba(250,250,247,.94)!important;color:var(--brand-ink)!important;border-bottom:1px solid rgba(23,43,50,.09)!important;box-shadow:0 8px 28px rgba(23,43,50,.07)!important;backdrop-filter:blur(18px)!important}
-header a,header nav a{color:var(--brand-ink)!important}header nav a:hover{color:var(--brand-teal)!important}
-header [class*=text-gold]{color:var(--brand-teal)!important}header [class*=text-aqua]{color:#617779!important}
-#mobileMenu{background:#fff!important;border-color:var(--brand-line)!important}#mobileMenu a{color:var(--brand-ink)!important}
-#langToggleBtn{background:var(--brand-teal)!important;border:0!important;color:#fff!important;border-radius:999px!important;padding:10px 16px!important}
-#top{background:#172b32!important;padding-top:64px}
-#heroBannerImg{width:100%;height:clamp(390px,68vw,690px)!important;max-height:none!important;object-fit:cover!important;filter:saturate(.9);animation:sealoscaHero 26s ease-in-out infinite alternate;transform-origin:center}
-@keyframes sealoscaHero{0%{transform:scale(1.015) translateX(-.2%)}100%{transform:scale(1.10) translateX(.8%)}}
-#heroBannerFallback{min-height:460px;display:flex;align-items:center;background:linear-gradient(115deg,#f3ead8,#d8e8df 48%,#1d6260)!important}
-#heroBannerFallback h1{letter-spacing:.04em}
-#top>div:first-child{overflow:hidden}
-#top>div:first-child:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(9,29,34,.42),transparent 68%),linear-gradient(0deg,rgba(9,29,34,.22),transparent 40%)}
-#top>div:first-child img{will-change:transform}
-#top>div:nth-child(2){background:#fff!important;border:0!important;padding:18px 16px!important}
-#top>div:nth-child(2) a{min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:999px!important;padding:12px 22px!important;box-shadow:0 5px 16px rgba(19,50,48,.1)!important;transition:transform .25s,box-shadow .25s,background .25s!important}
-#top>div:nth-child(2) a:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(19,50,48,.16)!important}
-section:not(#top){position:relative}
-section:not(#top) .max-w-5xl,section:not(#top) .max-w-6xl,section:not(#top) .max-w-4xl{max-width:1160px}
-section:not(#top) h2{letter-spacing:-.035em;color:#18383b!important;font-size:clamp(1.8rem,3.4vw,2.75rem)!important}
-section:not(#top) h3{letter-spacing:-.02em}
-section#history,section#food,section#gallery,section#video,section#map{background:#fff!important}
-section#places,section#poster,section#slides{background:#f4f5f0!important}
-section#visit{background:#f7f2e8!important}
-section:not(#top) [class*=rounded-2xl],section:not(#top) [class*=rounded-3xl]{border-radius:22px!important}
-section:not(#top) article,section:not(#top) .bg-white{border-color:#e8ebe5!important;box-shadow:0 8px 26px rgba(25,53,48,.055);transition:transform .28s ease,box-shadow .28s ease}
-section:not(#top) article:hover,section:not(#top) .bg-white:hover{box-shadow:0 18px 38px rgba(25,53,48,.10);transform:translateY(-4px)}
-section:not(#top) .w-16.h-1{width:58px!important;height:4px!important;border-radius:99px!important;background:var(--brand-coral)!important}
-button,a[ class*="bg-"],label[for]{border-radius:999px!important;transition:transform .22s ease,box-shadow .22s ease,background-color .22s ease!important}
-button:hover,a[ class*="bg-"]:hover,label[for]:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(20,65,60,.14)}
-button:active,a:active{transform:scale(.98)}
-button:focus-visible,a:focus-visible,label:focus-visible{outline:3px solid rgba(217,133,98,.55);outline-offset:3px}
-footer{background:#172f34!important;border-top:0!important}
-#game{background:linear-gradient(135deg,#163c3d,#102b32)!important}
-#lightboxModal,#quizModal{backdrop-filter:blur(8px)}
-.sealosca-stats{position:relative;z-index:2;background:#fff;border-bottom:1px solid var(--brand-line);padding:22px 16px}
-.sealosca-stats-inner{max-width:1080px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.sealosca-stat{text-align:center;padding:8px 12px;border-right:1px solid var(--brand-line)}.sealosca-stat:last-child{border:0}
-.sealosca-stat strong{display:block;font:700 clamp(20px,3vw,30px)/1.2 'Playfair Display',serif;color:var(--brand-teal)}.sealosca-stat span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#71817d}
-.sealosca-kicker{display:inline-flex;align-items:center;gap:9px;color:var(--brand-teal);font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
-.sealosca-kicker:before{content:"";width:24px;height:1px;background:var(--brand-coral)}
-.sealosca-reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.sealosca-reveal.is-visible{opacity:1;transform:none}
-@media(max-width:640px){#top{padding-top:56px}#heroBannerImg{height:54vh!important;min-height:360px!important}.sealosca-stats-inner{grid-template-columns:repeat(2,1fr)}.sealosca-stat:nth-child(2){border-right:0}.sealosca-stat:nth-child(-n+2){border-bottom:1px solid var(--brand-line);padding-bottom:14px}.sealosca-stat:nth-child(n+3){padding-top:14px}section:not(#top){padding-top:52px!important;padding-bottom:52px!important}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.sealosca-reveal{opacity:1;transform:none}}
-</style>
-
 </head>
 <body class="bg-pearl text-navy font-sans antialiased selection:bg-teal selection:text-white pt-14 sm:pt-16">
 
@@ -466,16 +265,6 @@ footer{background:#172f34!important;border-top:0!important}
       </div>
     </div>
     <div class="w-full h-1.5 bg-black"></div>
-  </section>
-
-
-  <section class="sealosca-stats" aria-label="Điểm nổi bật Hội An">
-    <div class="sealosca-stats-inner">
-      <div class="sealosca-stat"><strong>1999</strong><span>Di sản UNESCO</span></div>
-      <div class="sealosca-stat"><strong>400+</strong><span>Năm lịch sử phố cổ</span></div>
-      <div class="sealosca-stat"><strong>3N2Đ</strong><span>Gợi ý hành trình</span></div>
-      <div class="sealosca-stat"><strong>5+</strong><span>Trải nghiệm đặc sắc</span></div>
-    </div>
   </section>
 
   <!-- ===================================================================== -->
@@ -1809,55 +1598,5 @@ footer{background:#172f34!important;border-top:0!important}
       applyLanguage('vi');
     };
   </script>
-
-  <script id="premium-2026-motion">
-    document.addEventListener('DOMContentLoaded', () => {
-      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!reduceMotion && 'IntersectionObserver' in window) {
-        const revealTargets = document.querySelectorAll(
-          'body > section:not(#top) h2, body > section:not(#top) .grid > *, #poster img, #map figure'
-        );
-        revealTargets.forEach(el => el.classList.add('ha-reveal'));
-        const observer = new IntersectionObserver(entries => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('ha-visible');
-              observer.unobserve(entry.target);
-            }
-          });
-        }, { threshold: .12, rootMargin: '0px 0px -30px 0px' });
-        revealTargets.forEach(el => observer.observe(el));
-      }
-
-      /* Slight pointer parallax on desktop; the banner's slow cinematic drift remains on touch devices. */
-      const hero = document.getElementById('top');
-      const banner = document.getElementById('heroBannerImg');
-      if (hero && banner && !reduceMotion && window.matchMedia('(pointer:fine)').matches) {
-        hero.addEventListener('pointermove', event => {
-          const rect = hero.getBoundingClientRect();
-          const x = (event.clientX - rect.left) / rect.width - .5;
-          const y = (event.clientY - rect.top) / Math.max(rect.height, 1) - .5;
-          banner.style.setProperty('--pointer-x', (x * 7).toFixed(2) + 'px');
-          banner.style.setProperty('--pointer-y', (y * 5).toFixed(2) + 'px');
-        });
-        hero.addEventListener('pointerleave', () => {
-          banner.style.setProperty('--pointer-x', '0px');
-          banner.style.setProperty('--pointer-y', '0px');
-        });
-      }
-    });
-  </script>
-
-
-<script id="sealosca-motion-enhancements">
-document.addEventListener('DOMContentLoaded',()=>{
-  const sections=[...document.querySelectorAll('main section, body > section')];
-  sections.forEach(sec=>{if(sec.id==='top')return;const inner=sec.querySelector(':scope > div');if(inner)inner.classList.add('sealosca-reveal')});
-  if('IntersectionObserver' in window){const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');io.unobserve(entry.target)}}),{threshold:.08,rootMargin:'0px 0px -35px 0px'});document.querySelectorAll('.sealosca-reveal').forEach(el=>io.observe(el))}else{document.querySelectorAll('.sealosca-reveal').forEach(el=>el.classList.add('is-visible'))}
-  const hero=document.getElementById('heroBannerImg');
-  if(hero && window.matchMedia('(pointer:fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){const heroWrap=hero.parentElement;heroWrap.addEventListener('mousemove',e=>{const r=heroWrap.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5;const y=(e.clientY-r.top)/r.height-.5;hero.style.transform=`scale(1.08) translate(${x*-9}px,${y*-6}px)`});heroWrap.addEventListener('mouseleave',()=>hero.style.transform='');}
-});
-</script>
-
 </body>
 </html>
