@@ -498,9 +498,8 @@
 
       <div class="rounded-3xl overflow-hidden bg-navy border-2 border-teal/50 shadow-xl">
         <div class="relative aspect-video w-full bg-black flex items-center justify-center">
-          <video id="mainVideo" controls playsinline class="w-full h-full object-contain">
+          <video id="mainVideo" controls playsinline preload="metadata" class="w-full h-full object-contain">
             <source id="videoSource" src="assets/hoian-video.mp4" type="video/mp4" />
-            <track kind="subtitles" src="assets/subtitles.vtt" srclang="vi" label="Tiếng Việt" default />
           </video>
 
           <iframe id="youtubeIframe" class="hidden w-full h-full border-0" allowfullscreen
